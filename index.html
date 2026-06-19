@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soukaina Rouina Id Jmoud — Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --bg: #f8f7f5;
+            --bg2: #f0ede8;
+            --bg3: #e8e3dc;
+            --border: rgba(0, 0, 0, 0.09);
+            --text: #1e1c19;
+            --muted: #6b6358;
+            --sage: #4a6e3a;
+            --lavender: #5a4e82;
+            --peach: #a05a35;
+            --sky: #2e6080;
+            --mint: #2e6b58;
+            --rose: #883050;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Mono', monospace;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+        
+         ::selection {
+            background: rgba(90, 78, 130, 0.18);
+        }
+        /* ── NAV ── */
+        
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 3rem;
+            background: rgba(248, 247, 245, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .nav-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1rem;
+            color: var(--lavender);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text);
+        }
+        /* ── HERO ── */
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 3rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -150px;
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(90, 78, 130, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .hero-tag {
+            font-size: 0.65rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.1s forwards;
+        }
+        
+        .hero-tag::before {
+            content: '';
+            display: block;
+            width: 2rem;
+            height: 1px;
+            background: var(--sage);
+        }
+        
+        .hero-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+            line-height: 1.08;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.22s forwards;
+        }
+        
+        .hero-name em {
+            color: var(--lavender);
+            font-style: italic;
+        }
+        
+        .hero-subtitle {
+            font-family: 'DM Serif Display', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--peach);
+            margin-bottom: 1.8rem;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.34s forwards;
+        }
+        
+        .hero-desc {
+            font-size: 0.8rem;
+            color: var(--muted);
+            max-width: 420px;
+            line-height: 2;
+            margin-bottom: 2.2rem;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.46s forwards;
+        }
+        
+        .hero-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2.2rem;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.52s forwards;
+        }
+        
+        .chip {
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.75rem;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            color: var(--muted);
+            border-radius: 2px;
+        }
+        
+        .chip.lav {
+            border-color: rgba(90, 78, 130, 0.35);
+            color: var(--lavender);
+        }
+        
+        .chip.sag {
+            border-color: rgba(74, 110, 58, 0.35);
+            color: var(--sage);
+        }
+        
+        .chip.sky {
+            border-color: rgba(46, 96, 128, 0.35);
+            color: var(--sky);
+        }
+        
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 1.6rem;
+            border: 1px solid rgba(90, 78, 130, 0.4);
+            color: var(--lavender);
+            text-decoration: none;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: all 0.25s;
+            cursor: pointer;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.6s forwards;
+        }
+        
+        .hero-cta:hover {
+            background: rgba(90, 78, 130, 0.07);
+            border-color: rgba(90, 78, 130, 0.7);
+        }
+        
+        .hero-cta::after {
+            content: '↓';
+        }
+        /* avatar */
+        
+        .avatar-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.38s forwards;
+        }
+        
+        .avatar-ring {
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            border: 1px solid rgba(90, 78, 130, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .avatar-ring::before {
+            content: '';
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            border: 1px dashed rgba(90, 78, 130, 0.12);
+            animation: spin 35s linear infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .avatar-inner {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+        
+        .avatar-initials {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.8rem;
+            color: var(--lavender);
+            opacity: 0.75;
+        }
+        
+        .avatar-hint {
+            font-size: 0.58rem;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+        /* ── SECTIONS WRAPPER ── */
+        
+        .sections-nav {
+            position: sticky;
+            top: 60px;
+            z-index: 100;
+            background: rgba(248, 247, 245, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            gap: 0;
+        }
+        
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.2s, border-bottom 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab-btn:hover {
+            color: var(--text);
+        }
+        
+        .tab-btn.active {
+            color: var(--lavender);
+            border-bottom: 2px solid var(--lavender);
+        }
+        /* ── CONTENT PANELS ── */
+        
+        .panel {
+            display: none;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 5rem 3rem;
+            min-height: 60vh;
+        }
+        
+        .panel.active {
+            display: block;
+        }
+        
+        .panel-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .panel-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        
+        .panel-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            color: var(--text);
+            margin-bottom: 3rem;
+        }
+        /* ── À PROPOS ── */
+        
+        .about-me {
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .about-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--lavender);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .about-label::before {
+            content: '';
+            display: block;
+            width: 2rem;
+            height: 1px;
+            background: var(--lavender);
+        }
+        
+        .about-text {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 2;
+            max-width: 720px;
+            margin-bottom: 1rem;
+        }
+        
+        .about-text:last-child {
+            margin-bottom: 0;
+        }
+        /* ── PARCOURS ── */
+        
+        .timeline {
+            padding-left: 1.5rem;
+            border-left: 1px solid rgba(90, 78, 130, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .t-item {
+            padding: 0 0 2.5rem 2rem;
+            position: relative;
+        }
+        
+        .t-item:last-child {
+            padding-bottom: 0;
+        }
+        
+        .t-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 6px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--lavender);
+            opacity: 0.55;
+        }
+        
+        .t-date {
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            color: var(--sage);
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+        
+        .t-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.2rem;
+        }
+        
+        .t-org {
+            font-size: 0.76rem;
+            color: var(--peach);
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+        
+        .t-desc {
+            font-size: 0.76rem;
+            color: var(--muted);
+            line-height: 1.9;
+        }
+        /* ── COMPÉTENCES ── */
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+        
+        .skill-cat {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+        }
+        
+        .skill-cat-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .skill-cat-title.lav {
+            color: var(--lavender);
+        }
+        
+        .skill-cat-title.sag {
+            color: var(--sage);
+        }
+        
+        .skill-cat-title.sky {
+            color: var(--sky);
+        }
+        
+        .skill-cat-title.pch {
+            color: var(--peach);
+        }
+        
+        .skill-cat-title.mnt {
+            color: var(--mint);
+        }
+        
+        .skill-cat-title.ros {
+            color: var(--rose);
+        }
+        
+        .skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        
+        .skill-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.74rem;
+            color: var(--muted);
+        }
+        
+        .skill-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        /* ── EXPÉRIENCES ── */
+        
+        .exp-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        
+        .exp-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            padding: 1.75rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            align-items: start;
+            transition: border-color 0.25s;
+        }
+        
+        .exp-card:hover {
+            border-color: rgba(0, 0, 0, 0.18);
+        }
+        
+        .exp-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+        
+        .exp-org {
+            font-size: 0.75rem;
+            color: var(--peach);
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+        
+        .exp-desc {
+            font-size: 0.75rem;
+            color: var(--muted);
+            line-height: 1.9;
+        }
+        
+        .exp-date {
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        /* ── PROJETS ── */
+        
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .filter-btn {
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.35rem 0.85rem;
+            border: 1px solid var(--border);
+            background: none;
+            color: var(--muted);
+            cursor: pointer;
+            font-family: 'DM Mono', monospace;
+            transition: all 0.2s;
+            border-radius: 2px;
+        }
+        
+        .filter-btn:hover {
+            color: var(--text);
+            border-color: rgba(0, 0, 0, 0.22);
+        }
+        
+        .filter-btn.active {
+            color: var(--lavender);
+            border-color: rgba(90, 78, 130, 0.45);
+            background: rgba(90, 78, 130, 0.06);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+        
+        .proj-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            padding: 1.6rem;
+            transition: border-color 0.25s, transform 0.25s;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .proj-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .proj-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 0, 0, 0.18);
+        }
+        
+        .proj-card:hover::before {
+            opacity: 1;
+        }
+        
+        .proj-card[data-color="lav"]::before {
+            background: var(--lavender);
+        }
+        
+        .proj-card[data-color="sag"]::before {
+            background: var(--sage);
+        }
+        
+        .proj-card[data-color="pch"]::before {
+            background: var(--peach);
+        }
+        
+        .proj-card[data-color="sky"]::before {
+            background: var(--sky);
+        }
+        
+        .proj-card[data-color="mnt"]::before {
+            background: var(--mint);
+        }
+        
+        .proj-card[data-color="ros"]::before {
+            background: var(--rose);
+        }
+        
+        .proj-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+            gap: 0.5rem;
+        }
+        
+        .proj-code {
+            font-size: 0.6rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+        
+        .proj-badge {
+            font-size: 0.58rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.55rem;
+            border-radius: 2px;
+        }
+        
+        .badge-confirme {
+            background: rgba(46, 107, 88, 0.1);
+            color: var(--mint);
+            border: 1px solid rgba(46, 107, 88, 0.25);
+        }
+        
+        .badge-junior {
+            background: rgba(46, 96, 128, 0.1);
+            color: var(--sky);
+            border: 1px solid rgba(46, 96, 128, 0.25);
+        }
+        
+        .badge-debutant {
+            background: rgba(90, 78, 130, 0.08);
+            color: var(--lavender);
+            border: 1px solid rgba(90, 78, 130, 0.22);
+        }
+        
+        .proj-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        .proj-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-bottom: 0.9rem;
+        }
+        
+        .ptag {
+            font-size: 0.58rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            padding: 0.18rem 0.5rem;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            border-radius: 2px;
+        }
+        
+        .proj-desc {
+            font-size: 0.73rem;
+            color: var(--muted);
+            line-height: 1.85;
+        }
+        /* ── MODAL ── */
+        
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 28, 25, 0.55);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .modal-overlay.open {
+            display: flex;
+        }
+        
+        .modal {
+            background: var(--bg);
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            max-width: 680px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+        
+        .modal-close:hover {
+            color: var(--text);
+        }
+        
+        .modal-code {
+            font-size: 0.62rem;
+            letter-spacing: 0.15em;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .modal-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        
+        .modal-badge {
+            margin-bottom: 1.25rem;
+        }
+        
+        .modal-section-label {
+            font-size: 0.62rem;
+            letter-spacing: 0.15em;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin: 1.25rem 0 0.5rem;
+        }
+        
+        .modal-text {
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.9;
+        }
+        
+        .modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.5rem;
+        }
+        /* ── VISION ── */
+        
+        .vision-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        
+        .vision-headline {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.6rem;
+            line-height: 1.4;
+            color: var(--text);
+        }
+        
+        .vision-headline em {
+            color: var(--lavender);
+            font-style: italic;
+        }
+        
+        .vision-sub {
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.9;
+            margin-top: 1.25rem;
+        }
+        
+        .vision-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        
+        .v-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .v-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .v-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-top: 0.45rem;
+            flex-shrink: 0;
+        }
+        
+        .v-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 0.2rem;
+        }
+        
+        .v-desc {
+            font-size: 0.74rem;
+            color: var(--muted);
+            line-height: 1.85;
+        }
+        /* ── FOOTER ── */
+        
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 1.75rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-name {
+            font-family: 'DM Serif Display', serif;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        
+        .footer-note {
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            opacity: 0.55;
+            text-transform: uppercase;
+        }
+        /* ── ANIMATIONS ── */
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* ── RESPONSIVE ── */
+        
+        @media (max-width: 768px) {
+            nav,
+            .sections-nav {
+                padding: 1rem 1.25rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .tab-btn {
+                padding: 0.9rem 1rem;
+                font-size: 0.6rem;
+            }
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+                text-align: center;
+            }
+            .hero-tag,
+            .hero-chips {
+                justify-content: center;
+            }
+            .hero-desc {
+                margin: 0 auto 2rem;
+            }
+            .hero-cta {
+                margin: 0 auto;
+            }
+            .avatar-wrap {
+                order: -1;
+            }
+            .panel {
+                padding: 3rem 1.25rem;
+            }
+            .vision-wrap {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .exp-card {
+                grid-template-columns: 1fr;
+            }
+            footer {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+
+        <ul class="nav-links">
+            <li><a href="#hero">Accueil</a></li>
+            <li><a href="#sections">Parcours</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-inner">
+            <div>
+                <div class="hero-tag">Sciences des données · Statistiques · Forensique </div>
+                <h1 class="hero-name">Soukaina<br><em>Rouina Id Jmoud</em></h1>
+                <p class="hero-subtitle">Étudiante en deuxième année de BUT Science des Données</p>
+                <p class="hero-desc">
+                    J'aime explorer les données, leur donner du sens et transformer les résultats en analyses claires grâce aux statistiques.<br><br> Actuellement en stage à l'Institut de Recherche Criminelle de la Gendarmerie Nationale, j'applique ces
+                    compétences à des problématiques forensiques concrètes au niveau national
+                </p>
+                <a class="hero-cta" onclick="document.getElementById('sections').scrollIntoView({behavior:'smooth'})">Explorer mon profil</a>
+            </div>
+            <div class="avatar-wrap">
+                <div class="avatar-ring">
+                    <div class="avatar-inner">
+                        <img src="lol.png" alt="Soukaina Rouina Id Jmoud" style="width:210px;height:210px;border-radius:50%;object-fit:cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ONGLETS -->
+    <div class="sections-nav" id="sections">
+        <button class="tab-btn active" onclick="showPanel('parcours', this)">Parcours</button>
+        <button class="tab-btn" onclick="showPanel('competences', this)">Compétences</button>
+        <button class="tab-btn" onclick="showPanel('experiences', this)">Expériences</button>
+        <button class="tab-btn" onclick="showPanel('projets', this)">Projets & SAÉ</button>
+        <button class="tab-btn" onclick="showPanel('vision', this)">Vision</button>
+    </div>
+
+    <!-- PANEL : PARCOURS -->
+    <div class="panel active" id="panel-parcours">
+        <div class="panel-label">À propos de moi</div>
+
+
+        <div class="about-me">
+            <p class="about-text">J'ai grandi entre plusieurs pays et plusieurs cultures, ce qui m'a appris à m'adapter facilement à de nouveaux environnements. J'ai vécu à Lanzarote, aux Îles Canaries, puis à Grenade en Espagne, avant de vivre à Agadir au Maroc et de poursuivre
+                mon parcours en France. J'aime découvrir de nouvelles choses, apprendre en continu et sortir de ma zone de confort, ce qui nourrit aujourd'hui ma curiosité et ma capacité d'adaptation.</p>
+            <p class="about-text">Le sport a aussi beaucoup compté dans mon parcours personnel. J'ai pratiqué le surf en club pendant cinq ans, une expérience qui m'a appris la régularité, la patience et le dépassement de soi. Aujourd'hui encore, je garde cet état d'esprit
+                dans mes études et dans mes projets : avancer, apprendre et m'adapter avec sérieux et curiosité.</p>
+        </div>
+        <h2 class="panel-title">Mon parcours académique</h2>
+        <div class="timeline">
+            <div class="t-item">
+                <div class="t-date">En cours depuis septembre 2024</div>
+                <div class="t-title">BUT Science des Données — Parcours Exploration et modélisation statistique</div>
+                <div class="t-org">IUT de Villetaneuse — Université Sorbonne Paris Nord</div>
+            </div>
+
+            <div class="t-item">
+                <div class="t-date">2021 — 2024</div>
+                <div class="t-title">Baccalauréat général</div>
+                <div class="t-org">Lycée Charles Baudelaire de Fosses</div>
+                <div class="t-desc">Spécialités mathématiques et NSI (Numérique et Sciences Informatiques).</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL : COMPÉTENCES -->
+    <div class="panel" id="panel-competences">
+        <div class="panel-label">Mes atouts</div>
+        <h2 class="panel-title">Compétences</h2>
+        <div class="skills-grid">
+
+            <div class="skill-cat">
+                <div class="skill-cat-title lav">Langages & Programmation</div>
+                <div class="skill-list">
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--lavender)"></span>Python (pandas, numpy, matplotlib, sklearn)</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--lavender)"></span>R (readxl, dplyr, ggplot2)</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--lavender)"></span>SQL / PostgreSQL</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--lavender)"></span>HTML / CSS / JavaScript</div>
+                </div>
+            </div>
+
+            <div class="skill-cat">
+                <div class="skill-cat-title sag">Analyse & Statistiques</div>
+                <div class="skill-list">
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--sage)"></span>Statistiques descriptives, inférentielles et bivariées</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--sage)"></span>Intervalles de confiance, tests d'hypothèses</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--sage)"></span>Régression logistique & linéaire (simple et multiple)</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--sage)"></span>ACP, classification hiérarchique et clustering K-means</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--sage)"></span>Séries temporelles (ARIMA, lissage exponentiel)</div>
+                </div>
+            </div>
+
+            <div class="skill-cat">
+                <div class="skill-cat-title sky">Data Visualisation & BI</div>
+                <div class="skill-list">
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--sky)"></span>Power BI (DAX, Power Query), Tableau</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--sky)"></span>Excel (Power Pivot, Power Query)</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--sky)"></span>Metabase</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--sky)"></span>matplotlib, ggplot2</div>
+                </div>
+            </div>
+
+            <div class="skill-cat">
+                <div class="skill-cat-title pch">Bases de données</div>
+                <div class="skill-list">
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--peach)"></span>Modélisation entités-associations</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--peach)"></span>Normalisation</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--peach)"></span>Requêtes complexes (jointures, agrégations)</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--peach)"></span>Datawarehouse (notions)</div>
+                </div>
+            </div>
+
+            <div class="skill-cat">
+                <div class="skill-cat-title mnt">Langues</div>
+                <div class="skill-list">
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--mint)"></span>Arabe, espagnol et français — trilingue, langues bien maîtrisées</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--mint)"></span>Anglais — niveau B2</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--mint)"></span>Italien — niveau débutant</div>
+                </div>
+            </div>
+
+            <div class="skill-cat">
+                <div class="skill-cat-title ros">Savoir-être</div>
+                <div class="skill-list">
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--rose)"></span>Rigueur et sens de l'organisation</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--rose)"></span>Esprit d'équipe et collaboration</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--rose)"></span>Curiosité et envie d'apprendre</div>
+                    <div class="skill-row"><span class="skill-dot" style="background:var(--rose)"></span>Forte capacité d'adaptation</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PANEL : EXPÉRIENCES -->
+    <div class="panel" id="panel-experiences">
+        <div class="panel-label">Expériences</div>
+        <h2 class="panel-title">Expériences professionnelles</h2>
+        <div class="exp-cards">
+
+            <div class="exp-card">
+                <div>
+                    <div class="exp-title">Stage — Test d'une base de données de semelles et analyses forensiques</div>
+                    <div class="exp-org">Institut de Recherche Criminelle de la Gendarmerie Nationale · Unité Nationale de Police Judiciaire</div>
+                    <div class="exp-desc"> Dans le cadre de mon stage à l'IRCGN, j'évalue une base de données acquise par la gendarmerie pour améliorer l'identification de traces de semelles relevées sur les scènes d'infraction. Mon travail consiste à mettre en place des tests,
+                        analyser les résultats obtenus et produire des indicateurs statistiques afin d'évaluer la fiabilité et la robustesse du logiciel. L'objectif est d'aider à déterminer si cet outil peut être utilisé en routine et déployé au niveau
+                        national dans les brigades de gendarmerie partout en France.</div>
+                </div>
+                <div class="exp-date">Avril — Août 2026 (En cours)</div>
+            </div>
+
+            <div class="exp-card">
+                <div>
+                    <div class="exp-title">BIP Erasmus+ — Université Sorbonne Paris Nord</div>
+                    <div class="exp-org">IUT de Villetaneuse</div>
+                    <div class="exp-desc"> Cheffe d'équipe internationale dans le cadre d'un défi de datavisualisation. Coordination d'un groupe d'étudiants de différents pays, organisation du travail collaboratif et participation à l'analyse ainsi qu'à la mise en forme visuelle
+                        des données. Cette expérience m'a permis de renforcer mes compétences en communication interculturelle, en gestion de projet et en travail d'équipe dans un contexte académique international.</div>
+                </div>
+                <div class="exp-date">Avril 2026</div>
+            </div>
+
+            <div class="exp-card">
+                <div>
+                    <div class="exp-title">BIP Erasmus+ — UCLL & Oud Heverlee Leuven</div>
+                    <div class="exp-org">Leuven, Belgique</div>
+                    <div class="exp-desc">Participation à un échange Erasmus+ en Belgique au sein d'une équipe internationale d'étudiants. Travail collectif autour d'un projet data et d'un challenge académique en partenariat avec OH Leuven, avec une forte dimension collaborative
+                        et interculturelle. Cette expérience a renforcé ma capacité d'adaptation, mon aisance dans le travail en groupe et mon intérêt pour les projets internationaux autour de la data.</div>
+                </div>
+                <div class="exp-date">Mars 2026</div>
+            </div>
+
+            <div class="exp-card">
+                <div>
+                    <div class="exp-title">Participation à la Nuit de l'informatique</div>
+                    <div class="exp-org">IUT de Villetaneuse</div>
+                    <div class="exp-desc"> Participation à la Nuit de l'informatique 2024 à l'IUT de Villetaneuse. En équipe, nous avons relevé un challenge informatique du coucher du soleil jusqu'au lever du jour, avec pour objectif de concevoir une application autour de la
+                        thématique des océans. Cette expérience m'a permis de développer mon esprit d'équipe, ma créativité, ma capacité d'adaptation et ma gestion du travail dans un temps limité.</div>
+                </div>
+                <div class="exp-date">Décembre 2024</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL : PROJETS -->
+    <div class="panel" id="panel-projets">
+        <div class="panel-label">SAÉ & Projets académiques</div>
+        <h2 class="panel-title">Travaux réalisés</h2>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProjects('all', this)">Tous</button>
+            <button class="filter-btn" onclick="filterProjects('traiter', this)">Traiter</button>
+            <button class="filter-btn" onclick="filterProjects('analyser', this)">Analyser</button>
+            <button class="filter-btn" onclick="filterProjects('valoriser', this)">Valoriser</button>
+            <button class="filter-btn" onclick="filterProjects('modeliser', this)">Modéliser</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+
+            <div class="proj-card" data-color="sag" data-cats="traiter" onclick="openModal('s101')">
+                <div class="proj-header">
+                    <span class="proj-code">S101</span>
+                </div>
+                <div class="proj-title">Reporting SQL — Catastrophes climatiques</div>
+                <div class="proj-tags">
+                    <span class="ptag">SQL</span><span class="ptag">Metabase</span><span class="ptag">Jointures</span>
+                </div>
+                <div class="proj-desc">Dans ce projet, j'ai travaillé sur une base de données consacrée aux catastrophes climatiques en France. J'ai utilisé SQL pour extraire les informations utiles, croiser les tables et construire un reporting clair.</div>
+            </div>
+
+            <div class="proj-card" data-color="lav" data-cats="traiter" onclick="openModal('s102')">
+                <div class="proj-header">
+                    <span class="proj-code">S102</span>
+                </div>
+                <div class="proj-title">Lecture & écriture de fichiers de données</div>
+                <div class="proj-tags">
+                    <span class="ptag">Python</span><span class="ptag">CSV</span><span class="ptag">Équipe</span>
+                </div>
+                <div class="proj-desc">Ce projet, réalisé en équipe, consistait à corriger un fichier CSV mal structuré. Le but était de lire les données correctement, les remettre en forme et automatiser leur traitement en Python.</div>
+            </div>
+
+            <div class="proj-card" data-color="sky" data-cats="analyser" onclick="openModal('s103')">
+                <div class="proj-header">
+                    <span class="proj-code">S103</span>
+                </div>
+                <div class="proj-title">Dashboard Excel — Service communication IUT</div>
+                <div class="proj-tags">
+                    <span class="ptag">Excel</span><span class="ptag">DataViz</span><span class="ptag">KPI</span>
+                </div>
+                <div class="proj-desc">J'ai réalisé un tableau de bord interactif sous Excel pour le service communication de l'IUT. L'objectif était de mieux comprendre le profil des étudiants afin d'aider à cibler les actions de communication.</div>
+            </div>
+
+            <div class="proj-card" data-color="pch" data-cats="valoriser" onclick="openModal('s105')">
+                <div class="proj-header">
+                    <span class="proj-code">S105</span>
+                </div>
+                <div class="proj-title">Présentation anglais — Nouvelle-Calédonie</div>
+                <div class="proj-tags">
+                    <span class="ptag">Anglais</span><span class="ptag">DataViz</span><span class="ptag">Territoire</span>
+                </div>
+                <div class="proj-desc">Dans ce projet en équipe, nous avons préparé une présentation en anglais sur la Nouvelle-Calédonie. Nous avons recherché des données économiques et démographiques, puis nous les avons présentées de manière simple et visuelle.</div>
+            </div>
+
+            <div class="proj-card" data-color="mnt" data-cats="analyser" onclick="openModal('s106')">
+                <div class="proj-header">
+                    <span class="proj-code">S106</span>
+                </div>
+                <div class="proj-title">Enquête — Alimentation sur le campus</div>
+                <div class="proj-tags">
+                    <span class="ptag">Pearson</span><span class="ptag">Questionnaire</span><span class="ptag">Python</span>
+                </div>
+                <div class="proj-desc">Ce projet portait sur une enquête menée en équipe autour de l'alimentation sur le campus. Nous avons collecté les réponses, préparé les données et étudié les liens entre plusieurs variables pour mieux comprendre les habitudes des étudiants.</div>
+            </div>
+
+            <div class="proj-card" data-color="sag" data-cats="traiter" onclick="openModal('s201')">
+                <div class="proj-header">
+                    <span class="proj-code">S201</span>
+                </div>
+                <div class="proj-title">Base de données — Commerce technologies vertes</div>
+                <div class="proj-tags">
+                    <span class="ptag">PostgreSQL</span><span class="ptag">Modélisation</span><span class="ptag">Metabase</span>
+                </div>
+                <div class="proj-desc">Dans ce projet en équipe, nous avons conçu une base de données sur le commerce des technologies vertes. J'ai participé à la modélisation, à la création des tables et à l'exploitation des données avec SQL et Metabase.</div>
+            </div>
+
+            <div class="proj-card" data-color="sky" data-cats="analyser" onclick="openModal('s202')">
+                <div class="proj-header">
+                    <span class="proj-code">S202</span>
+                </div>
+                <div class="proj-title">Estimation statistique par échantillonnage</div>
+                <div class="proj-tags">
+                    <span class="ptag">R</span><span class="ptag">IC 95%</span><span class="ptag">Simulations</span>
+                </div>
+                <div class="proj-desc">Ce projet m'a permis de travailler sur l'estimation statistique à partir d'échantillons simulés. J'y ai étudié la précision des résultats et l'intérêt des intervalles de confiance pour interpréter les données.</div>
+            </div>
+
+            <div class="proj-card" data-color="lav" data-cats="analyser" onclick="openModal('s203')">
+                <div class="proj-header">
+                    <span class="proj-code">S203</span>
+                </div>
+                <div class="proj-title">Analyse tumeurs du sein — Variables discriminantes</div>
+                <div class="proj-tags">
+                    <span class="ptag">Python</span><span class="ptag">R</span><span class="ptag">Classification</span>
+                </div>
+                <div class="proj-desc">Dans ce projet en équipe, nous avons analysé des données sur les tumeurs du sein pour repérer les variables les plus utiles à la distinction des profils. Le travail reposait sur l'exploration des données et sur une première approche de
+                    classification.
+                </div>
+            </div>
+
+            <div class="proj-card" data-color="ros" data-cats="valoriser" onclick="openModal('s204')">
+                <div class="proj-header">
+                    <span class="proj-code">S204</span>
+                </div>
+                <div class="proj-title">DataViz — Scolarisation INSEE</div>
+                <div class="proj-tags">
+                    <span class="ptag">Infographie</span><span class="ptag">INSEE</span><span class="ptag">Challenge</span>
+                </div>
+                <div class="proj-desc">Dans ce projet en équipe, nous avons créé une infographie à partir de données de l'INSEE sur la scolarisation des 15 à 29 ans en France. Le but était de rendre les résultats plus lisibles et plus faciles à comprendre grâce à la visualisation.</div>
+            </div>
+
+            <div class="proj-card" data-color="pch" data-cats="valoriser" onclick="openModal('s205')">
+                <div class="proj-header">
+                    <span class="proj-code">S205</span>
+                </div>
+                <div class="proj-title">Indicateurs de performance — Ferme de Basile</div>
+                <div class="proj-tags">
+                    <span class="ptag">Finance</span><span class="ptag">PESTEL</span><span class="ptag">KPI</span>
+                </div>
+                <div class="proj-desc">Ce projet, réalisé en équipe, portait sur l'étude de la performance d'une entreprise réelle. Nous avons exploité des données comptables et construit des indicateurs pour mieux comprendre son fonctionnement et proposer des pistes d'amélioration.</div>
+            </div>
+
+            <div class="proj-card" data-color="mnt" data-cats="traiter analyser valoriser" onclick="openModal('s206')">
+                <div class="proj-header">
+                    <span class="proj-code">S206</span>
+                </div>
+                <div class="proj-title">Analyse données — Voitures & pollution CO2</div>
+                <div class="proj-tags">
+                    <span class="ptag">Python</span><span class="ptag">Corrélation</span><span class="ptag">Vidéo</span>
+                </div>
+                <div class="proj-desc">Dans ce projet de groupe, nous avons étudié un jeu de données sur les voitures et la pollution. Nous avons préparé les données, analysé les relations entre les variables et présenté les résultats sous une forme visuelle.</div>
+            </div>
+
+            <div class="proj-card" data-color="sag" data-cats="traiter analyser valoriser modeliser" onclick="openModal('s301')">
+                <div class="proj-header">
+                    <span class="proj-code">S301</span>
+                </div>
+                <div class="proj-title">Enquête — Usage de l'IA sur le campus</div>
+                <div class="proj-tags">
+                    <span class="ptag">Tests stat</span><span class="ptag">Rapport</span><span class="ptag">Soutenance</span>
+                </div>
+                <div class="proj-desc">Dans ce projet en équipe, nous avons travaillé sur un questionnaire consacré à l'usage de l'intelligence artificielle sur le campus. Nous avons préparé les données, réalisé les analyses, puis présenté les résultats dans un rapport et à
+                    l'oral.
+                </div>
+            </div>
+
+            <div class="proj-card" data-color="lav" data-cats="analyser valoriser" onclick="openModal('s303')">
+                <div class="proj-header">
+                    <span class="proj-code">S303</span>
+                </div>
+                <div class="proj-title">Séries temporelles — CA Jeux & Jouets INSEE</div>
+                <div class="proj-tags">
+                    <span class="ptag">ARIMA</span><span class="ptag">Python</span><span class="ptag">R / Excel</span>
+                </div>
+                <div class="proj-desc">Ce projet en équipe portait sur l'étude de séries temporelles à partir de données INSEE sur le secteur des jeux et jouets. Nous avons analysé l'évolution des ventes dans le temps et testé plusieurs méthodes de prévision.</div>
+            </div>
+
+            <div class="proj-card" data-color="ros" data-cats="traiter analyser valoriser" onclick="openModal('s304')">
+                <div class="proj-header">
+                    <span class="proj-code">S304</span>
+                </div>
+                <div class="proj-title">RGPD — Conformité réglementaire</div>
+                <div class="proj-tags">
+                    <span class="ptag">RGPD</span><span class="ptag">Violation données</span><span class="ptag">Examen</span>
+                </div>
+                <div class="proj-desc">Ce projet portait sur les règles du RGPD et leur application dans le traitement des données. Il m'a permis de mieux comprendre les obligations liées à la protection des données et les bons réflexes à adopter en contexte professionnel.</div>
+            </div>
+
+            <div class="proj-card" data-color="sky" data-cats="analyser valoriser modeliser" onclick="openModal('s401')">
+                <div class="proj-header">
+                    <span class="proj-code">S401 - S402 - S403</span>
+                </div>
+                <div class="proj-title">Analyse multivariée — Consommation de drogue et profils psychologiques</div>
+                <div class="proj-tags">
+                    <span class="ptag">Régression linéaire</span><span class="ptag">ACP</span><span class="ptag">Clustering</span>
+                </div>
+                <div class="proj-desc">Dans ce projet réalisé en équipe, nous avons étudié le lien entre les traits psychologiques et la consommation de drogue. Nous avons utilisé plusieurs méthodes comme l'ACP, la classification hiérarchique, le clustering et la régression
+                    linéaire pour mieux comprendre la structure des données.</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PANEL : VISION -->
+    <div class="panel" id="panel-vision">
+        <div class="panel-label">Ambitions</div>
+        <h2 class="panel-title">Ce que j'aimerais faire</h2>
+        <div class="vision-wrap">
+            <div>
+                <p class="vision-headline">Allier la rigueur de la <em>data science</em> à la précision des <em>sciences forensiques</em>.</p>
+                <p class="vision-sub">Mon stage au sein de l'Unité de Police Judiciaire et Gendarmerie Nationale m'a confirmé que cette combinaison est non seulement possible, mais profondément utile. Je veux être là où les données servent la justice.</p>
+            </div>
+            <div class="vision-items">
+                <div class="v-item">
+                    <div class="v-dot" style="background:var(--lavender)"></div>
+                    <div>
+                        <div class="v-title">Data scientist forensique</div>
+                        <div class="v-desc">Appliquer le machine learning et les statistiques avancées à l'identification biométrique, l'analyse de traces physiques, et l'aide à l'expertise judiciaire.</div>
+                    </div>
+                </div>
+                <div class="v-item">
+                    <div class="v-dot" style="background:var(--peach)"></div>
+                    <div>
+                        <div class="v-title">Outils d'aide à la décision judiciaire</div>
+                        <div class="v-desc">Développer des outils fiables et interprétables pour les unités scientifiques, capables de transformer des données complexes en indicateurs exploitables par des experts non-data.</div>
+                    </div>
+                </div>
+                <div class="v-item">
+                    <div class="v-dot" style="background:var(--sage)"></div>
+                    <div>
+                        <div class="v-title">Recherche & innovation</div>
+                        <div class="v-desc">Contribuer à l'amélioration des méthodes d'identification via l'IA explicable, les statistiques bayésiennes et la visualisation avancée dans un cadre éthique et rigoureux.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+        <div class="modal" id="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-name">Soukaina Rouina Id Jmoud</div>
+        <div class="footer-note">BUT SD · Parcours: Exploration et modélisation statistique · IUT Villetaneuse · 2024–2027</div>
+    </footer>
+
+    <script>
+        function showPanel(name, btn) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('panel-' + name).classList.add('active');
+            btn.classList.add('active');
+            document.getElementById('sections').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        function filterProjects(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.proj-card').forEach(card => {
+                if (cat === 'all' || card.dataset.cats.includes(cat)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        const modalData = {
+            s101: {
+                code: 'S101',
+                title: 'Reporting à partir de données stockées dans un SGBD relationnel',
+                tags: ['SQL', 'Metabase', 'Jointures complexes', 'Base de données'],
+                desc: "Dans ce projet, j'ai travaillé sur une base de données consacrée aux catastrophes climatiques en France.",
+                details: "J'ai utilisé SQL pour extraire les informations utiles, croiser les tables et construire un reporting clair."
+            },
+            s102: {
+                code: 'S102',
+                title: 'Écriture et lecture d\'un fichier de données',
+                tags: ['Python', 'CSV', 'Programmation', 'Équipe'],
+                desc: "Ce projet, réalisé en équipe, consistait à corriger un fichier CSV mal structuré.",
+                details: "Le but était de lire les données correctement, les remettre en forme et automatiser leur traitement en Python."
+            },
+            s103: {
+                code: 'S103',
+                title: 'Dashboard interactif — Service communication IUT',
+                tags: ['Excel', 'DataViz', 'KPI', 'Dashboard'],
+                desc: "J'ai réalisé un tableau de bord interactif sous Excel pour le service communication de l'IUT.",
+                details: "L'objectif était de mieux comprendre le profil des étudiants afin d'aider à cibler les actions de communication."
+            },
+            s105: {
+                code: 'S105',
+                title: 'Présentation en anglais d\'un territoire économique',
+                tags: ['Anglais technique', 'DataViz', 'Présentation orale', 'INSEE'],
+                desc: "Dans ce projet en équipe, nous avons préparé une présentation en anglais sur la Nouvelle-Calédonie.",
+                details: "Nous avons recherché des données économiques et démographiques, puis nous les avons présentées de manière simple et visuelle."
+            },
+            s106: {
+                code: 'S106',
+                title: 'Enquête — Alimentation sur le campus',
+                tags: ['Questionnaire', 'Enquête', 'Python', 'Analyse'],
+                desc: "Ce projet portait sur une enquête menée en équipe autour de l'alimentation sur le campus.",
+                details: "Nous avons collecté les réponses, préparé les données et étudié les liens entre plusieurs variables pour mieux comprendre les habitudes des étudiants."
+            },
+            s201: {
+                code: 'S201',
+                title: 'Conception BDD — Commerce technologies vertes',
+                tags: ['PostgreSQL', 'Modélisation', 'SQL', 'Metabase'],
+                desc: "Dans ce projet en équipe, nous avons conçu une base de données sur le commerce des technologies vertes.",
+                details: "J'ai participé à la modélisation, à la création des tables et à l'exploitation des données avec SQL et Metabase."
+            },
+            s202: {
+                code: 'S202',
+                title: 'Estimation statistique par échantillonnage',
+                tags: ['R', 'IC 95%', 'Simulations', 'Échantillonnage'],
+                desc: "Ce projet m'a permis de travailler sur l'estimation statistique à partir d'échantillons simulés.",
+                details: "J'y ai étudié la précision des résultats et l'intérêt des intervalles de confiance pour interpréter les données."
+            },
+            s203: {
+                code: 'S203',
+                title: 'Analyse tumeurs du sein — Variables discriminantes',
+                tags: ['Python', 'R', 'Classification', 'Analyse'],
+                desc: "Dans ce projet en équipe, nous avons analysé des données sur les tumeurs du sein pour repérer les variables les plus utiles à la distinction des profils.",
+                details: "Le travail reposait sur l'exploration des données et sur une première approche de classification."
+            },
+            s204: {
+                code: 'S204',
+                title: 'DataViz — Challenge INSEE Scolarisation',
+                tags: ['Infographie', 'INSEE', 'Challenge', 'Design'],
+                desc: "Dans ce projet en équipe, nous avons créé une infographie à partir de données de l'INSEE sur la scolarisation des 15 à 29 ans en France.",
+                details: "Le but était de rendre les résultats plus lisibles et plus faciles à comprendre grâce à la visualisation."
+            },
+            s205: {
+                code: 'S205',
+                title: 'Indicateurs de performance — Entreprise réelle',
+                tags: ['Finance', 'PESTEL', 'KPI', 'Comptabilité'],
+                desc: "Ce projet, réalisé en équipe, portait sur l'étude de la performance d'une entreprise réelle.",
+                details: "Nous avons exploité des données comptables et construit des indicateurs pour mieux comprendre son fonctionnement et proposer des pistes d'amélioration."
+            },
+            s206: {
+                code: 'S206',
+                title: 'Analyse données — Voitures & pollution CO2',
+                tags: ['Python', 'Corrélation', 'Vidéo', 'Écologie'],
+                desc: "Dans ce projet de groupe, nous avons étudié un jeu de données sur les voitures et la pollution.",
+                details: "Nous avons préparé les données, analysé les relations entre les variables et présenté les résultats sous une forme visuelle."
+            },
+            s301: {
+                code: 'S301',
+                title: 'Enquête — Usage de l\'IA sur le campus',
+                tags: ['Tests statistiques', 'Rapport', 'Soutenance orale', 'Questionnaire'],
+                desc: "Dans ce projet en équipe, nous avons travaillé sur un questionnaire consacré à l'usage de l'intelligence artificielle sur le campus.",
+                details: "Nous avons préparé les données, réalisé les analyses, puis présenté les résultats dans un rapport et à l'oral."
+            },
+            s303: {
+                code: 'S303',
+                title: 'Séries temporelles — CA Jeux & Jouets INSEE',
+                tags: ['ARIMA', 'Python', 'R', 'Excel', 'Prévision'],
+                desc: "Ce projet en équipe portait sur l'étude de séries temporelles à partir de données INSEE sur le secteur des jeux et jouets.",
+                details: "Nous avons analysé l'évolution des ventes dans le temps et testé plusieurs méthodes de prévision."
+            },
+            s304: {
+                code: 'S304',
+                title: 'RGPD — Conformité réglementaire',
+                tags: ['RGPD', 'Protection des données', 'Conformité', 'Analyse'],
+                desc: "Ce projet portait sur les règles du RGPD et leur application dans le traitement des données.",
+                details: "Il m'a permis de mieux comprendre les obligations liées à la protection des données et les bons réflexes à adopter en contexte professionnel."
+            },
+            s401: {
+                code: 'S401 - S402 - S403',
+                title: 'Analyse multivariée — Consommation de drogue et profils psychologiques',
+                tags: ['Régression linéaire', 'ACP', 'Clustering', 'Classification hiérarchique'],
+                desc: "Dans ce projet réalisé en équipe, nous avons étudié le lien entre les traits psychologiques et la consommation de drogue.",
+                details: "Nous avons utilisé l'ACP, la classification hiérarchique, le clustering et la régression linéaire pour mieux comprendre la structure des données."
+            }
+        };
+
+        function openModal(key) {
+            const d = modalData[key];
+            if (!d) return;
+            const tagsHtml = d.tags.map(t => `<span class="ptag">${t}</span>`).join('');
+            document.getElementById('modal-body').innerHTML = `
+      <div class="modal-code">${d.code}</div>
+      <div class="modal-title">${d.title}</div>
+      <div class="modal-tags">${tagsHtml}</div>
+      <div class="modal-section-label">Description</div>
+      <div class="modal-text">${d.desc}</div>
+      <div class="modal-section-label">Détails</div>
+      <div class="modal-text">${d.details}</div>
+    `;
+            document.getElementById('modal-overlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOutside(e) {
+            if (e.target === document.getElementById('modal-overlay')) closeModal();
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+
+</html>
